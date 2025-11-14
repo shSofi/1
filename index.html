@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин Цветов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Страница входа -->
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="login-box">
+                <h1> Магазин Цветов</h1>
+                <input type="email" id="email" placeholder="Email" class="input">
+                <input type="password" id="password" placeholder="Пароль" class="input">
+                <button onclick="login()" class="btn login-btn">Войти</button>
+                <button onclick="showRegister()" class="btn register-btn">Регистрация</button>
+                <div class="demo">
+                    <p><strong>Админ:</strong> admin@mail.ru / admin123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница регистрации -->
+    <div id="registerPage" class="page">
+        <div class="container">
+            <div class="login-box">
+                <h1>Регистрация</h1>
+                <input type="text" id="regName" placeholder="Имя" class="input">
+                <input type="email" id="regEmail" placeholder="Email" class="input">
+                <input type="password" id="regPassword" placeholder="Пароль" class="input">
+                <input type="password" id="regConfirm" placeholder="Повторите пароль" class="input">
+                <button onclick="register()" class="btn login-btn">Зарегистрироваться</button>
+                <button onclick="showLogin()" class="btn register-btn">Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель администратора -->
+    <div id="adminPage" class="page">
+        <div class="header">
+            <h1>Администратор</h1>
+            <div class="user-menu">
+                <span id="adminEmail"></span>
+                <button onclick="logout()" class="btn logout-btn">Выйти</button>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showAdminTab('products')">Товары</button>
+            <button class="tab" onclick="showAdminTab('users')">Клиенты</button>
+            <button class="tab" onclick="showAdminTab('orders')">Заказы</button>
+        </div>
+
+        <div class="content">
+            <!-- Товары -->
+            <div id="adminProducts" class="tab-content active">
+                <div class="section-header">
+                    <button onclick="showAddProductForm()" class="btn add-btn">+ Добавить</button>
+                </div>
+                <div id="productsList" class="grid"></div>
+            </div>
+
+            <!-- Пользователи -->
+            <div id="adminUsers" class="tab-content">
+                <div id="usersList" class="list"></div>
+            </div>
+
+            <!-- Заказы -->
+            <div id="adminOrders" class="tab-content">
+                <div id="ordersList" class="list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель клиента -->
+    <div id="clientPage" class="page">
+        <div class="header">
+            <h1>Магазин Цветов</h1>
+            <div class="user-menu">
+                <span id="clientEmail"></span>
+                <button onclick="logout()" class="btn logout-btn">Выйти</button>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showClientTab('catalog')">Каталог</button>
+            <button class="tab" onclick="showClientTab('favorites')">Избранное</button>
+            <button class="tab" onclick="showClientTab('cart')">Корзина</button>
+            <button class="tab" onclick="showClientTab('profile')">Профиль</button>
+        </div>
+
+        <div class="content">
+            <!-- Каталог -->
+            <div id="clientCatalog" class="tab-content active">
+                <h2>Наши цветы</h2>
+                <div id="catalogList" class="grid"></div>
+            </div>
+
+            <!-- Избранное -->
+            <div id="clientFavorites" class="tab-content">
+                <h2>Избранное</h2>
+                <div id="favoritesList" class="grid"></div>
+            </div>
+
+            <!-- Корзина -->
+            <div id="clientCart" class="tab-content">
+                <h2>Корзина</h2>
+                <div id="cartList" class="list"></div>
+            </div>
+
+            <!-- Профиль -->
+            <div id="clientProfile" class="tab-content">
+                <h2>Мой профиль</h2>
+                <div id="profileInfo" class="profile-info"></div>
+            </div>
+        </div>
+        <div id="clientProfile" class="tab-content">
+                <h2>Мои документы</h2>
+                <div id="profileInfo" class="profile-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления товара -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <h2>Добавить товар</h2>
+            <input type="text" id="productName" placeholder="Название" class="input">
+            <textarea id="productDesc" placeholder="Описание" class="input"></textarea>
+            <input type="number" id="productPrice" placeholder="Цена" class="input">
+            <input type="text" id="productImage" placeholder="Ссылка на изображение" class="input">
+            <input type="text" id="productCategory" placeholder="Категория" class="input">
+            <div class="modal-actions">
+                <button onclick="addProduct()" class="btn login-btn">Добавить</button>
+                <button onclick="closeAddProductForm()" class="btn register-btn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
